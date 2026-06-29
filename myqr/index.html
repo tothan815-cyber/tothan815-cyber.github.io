@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JN10 WIFI QR Scanner</title>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<style>
+body{
+    margin:0;
+    background:#111;
+    color:#fff;
+    font-family:Arial,Helvetica,sans-serif;
+    text-align:center;
+}
+h1{
+    margin-top:20px;
+}
+#reader{
+    width:100%;
+    max-width:500px;
+    margin:auto;
+}
+#status{
+    margin-top:20px;
+    color:#00ff00;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>JN10 WIFI</h1>
+<p>Point the camera to the QR Code</p>
+
+<div id="reader"></div>
+
+<div id="status">
+Waiting for QR...
+</div>
+
+<script>
+
+function success(decodedText){
+
+document.getElementById("status").innerHTML="QR Detected";
+
+new Audio("https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg").play();
+
+decodedText=decodedText.replace(/&amp;/g,"&");
+
+setTimeout(function(){
+
+window.location.href=decodedText;
+
+},500);
+
+}
+
+function failed(){}
+
+const html5QrCode=new Html5Qrcode("reader");
+
+Html5Qrcode.getCameras().then(devices=>{
+
+let cam=devices[0].id;
+
+for(let i=0;i<devices.length;i++){
+
+if(devices[i].label.toLowerCase().includes("back")||
+devices[i].label.toLowerCase().includes("rear")){
+
+cam=devices[i].id;
+
+}
+
+}
+
+html5QrCode.start(
+
+cam,
+
+{fps:10,qrbox:250},
+
+success,
+
+failed
+
+);
+
+});
+
+</script>
+
+</body>
+</html>
+
+add index.html
